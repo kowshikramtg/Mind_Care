@@ -533,6 +533,7 @@ const GuestHomePage = () => {
               <span className="bg-gradient-aurora bg-clip-text text-transparent">Matters Most</span>
             </h1>
 
+<<<<<<< HEAD
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 {
@@ -571,10 +572,57 @@ const GuestHomePage = () => {
                   </div>
                   <div className="font-semibold text-lg mb-1">{stat.label}</div>
                   <div className="text-sm text-muted-foreground">{stat.description}</div>
+=======
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight">
+                Your Mental Health
+                <br />
+                <span className="bg-gradient-aurora bg-clip-text text-transparent">
+                  Matters Most
+                </span>
+              </h1>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                icon: Users,
+                number: 10000,
+                suffix: '+',
+                label: 'Students Helped',
+                description: 'Across 200+ Universities',
+              },
+              {
+                icon: MessageCircle,
+                number: 95,
+                suffix: '%',
+                label: 'Crisis Detection Rate',
+                description: 'AI-Powered Screening',
+              },
+              {
+                icon: Heart,
+                number: 4.9,
+                suffix: '/5',
+                label: 'Satisfaction Rating',
+                description: 'From Our Students',
+              },
+              {
+                icon: TrendingUp,
+                number: 78,
+                suffix: '%',
+                label: 'Improved Wellbeing',
+                description: 'Within First Month',
+              },
+            ].map((stat, index) => (
+              <div key={index} className="enhanced-card p-6 text-center">
+                <stat.icon className="h-12 w-12 mx-auto mb-4 text-primary" />
+                <div className="text-4xl font-bold text-primary mb-2">
+                  <AnimatedCounter end={stat.number} suffix={stat.suffix} />
+>>>>>>> upstream/main
                 </div>
               ))}
             </div>
           </div>
+<<<<<<< HEAD
         </section>
 
         {/* Enhanced Features Section */}
@@ -589,6 +637,24 @@ const GuestHomePage = () => {
                 Everything You Need for Mental Wellness
               </h2>
             </div>
+=======
+          </div>
+        </section>
+      </ScrollFadeIn>
+
+      {/* Enhanced Features Section */}
+      <ScrollFadeIn yOffset={24} delay={0.1}>
+        <section id="learn-more" className="py-20 px-4 bg-background">
+        <div className="container mx-auto">
+          <div className="text-center space-y-4 mb-16">
+            <Badge variant="outline" className="mb-4">
+              <Award className="h-4 w-4 mr-2" />
+              Award-Winning Platform
+            </Badge>
+            <h2 className="text-3xl md:text-5xl font-bold">
+              Everything You Need for Mental Wellness
+            </h2>
+>>>>>>> upstream/main
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               Comprehensive, evidence-based support designed specifically for students, backed by
               mental health professionals and cutting-edge AI technology.
@@ -670,7 +736,8 @@ const GuestHomePage = () => {
               ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
       </ScrollFadeIn>
 
       {/* Statistics Section */}
