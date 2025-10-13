@@ -66,11 +66,9 @@ const Index = () => {
 
   // Debug: Always show guest page for now to test
   console.log('Auth state:', { user, isLoading });
-  
+
   // Always show the landing page, but customize content based on auth status
-  return (
-    <GuestHomePage />
-  );
+  return <GuestHomePage />;
 };
 
 // Floating particles component
@@ -490,7 +488,11 @@ const GuestHomePage = () => {
             </div>
             <div className="flex items-center space-x-4">
               <ThemeToggle />
-              <Button asChild variant="default" className="bg-gradient-primary hover:shadow-glow ">
+              <Button
+                asChild
+                variant="default"
+                className="bg-gradient-primary hover:shadow-glow min-w-[120px]"
+              >
                 <Link to="/login">Get Started</Link>
               </Button>
             </div>
@@ -505,7 +507,7 @@ const GuestHomePage = () => {
 
           {/* Background Image with Overlay */}
           <div
-            className="absolute inset-0 opacity-30"
+            className="absolute inset-0 opacity-20"
             style={{
               backgroundImage: `url(${heroImage})`,
               backgroundSize: 'cover',
@@ -519,78 +521,77 @@ const GuestHomePage = () => {
             <div className="space-y-6 fade-in">
               <Badge
                 variant="secondary"
-                className="animate-pulse bg-primary/10 text-primary border-primary/20"
+                className="animate-pulse bg-primary/10 text-primary border-primary/80"
               >
                 <Sparkles className="h-4 w-4 mr-2" />
                 Trusted by 10,000+ Students
               </Badge>
+            </div>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight text-primary text-blue-600 drop-shadow-lg fade-in">
+              Your Mental Health
+              <br />
+              <span className="bg-gradient-aurora bg-clip-text text-transparent">Matters Most</span>
+            </h1>
 
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight">
-                Your Mental Health
-                <br />
-                <span className="bg-gradient-aurora bg-clip-text text-transparent">
-                  Matters Most
-                </span>
-              </h1>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                icon: Users,
-                number: 10000,
-                suffix: '+',
-                label: 'Students Helped',
-                description: 'Across 200+ Universities',
-              },
-              {
-                icon: MessageCircle,
-                number: 95,
-                suffix: '%',
-                label: 'Crisis Detection Rate',
-                description: 'AI-Powered Screening',
-              },
-              {
-                icon: Heart,
-                number: 4.9,
-                suffix: '/5',
-                label: 'Satisfaction Rating',
-                description: 'From Our Students',
-              },
-              {
-                icon: TrendingUp,
-                number: 78,
-                suffix: '%',
-                label: 'Improved Wellbeing',
-                description: 'Within First Month',
-              },
-            ].map((stat, index) => (
-              <div key={index} className="enhanced-card p-6 text-center">
-                <stat.icon className="h-12 w-12 mx-auto mb-4 text-primary" />
-                <div className="text-4xl font-bold text-primary mb-2">
-                  <AnimatedCounter end={stat.number} suffix={stat.suffix} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                {
+                  icon: Users,
+                  number: 10000,
+                  suffix: '+',
+                  label: 'Students Helped',
+                  description: 'Across 200+ Universities',
+                },
+                {
+                  icon: MessageCircle,
+                  number: 95,
+                  suffix: '%',
+                  label: 'Crisis Detection Rate',
+                  description: 'AI-Powered Screening',
+                },
+                {
+                  icon: Heart,
+                  number: 4.9,
+                  suffix: '/5',
+                  label: 'Satisfaction Rating',
+                  description: 'From Our Students',
+                },
+                {
+                  icon: TrendingUp,
+                  number: 78,
+                  suffix: '%',
+                  label: 'Improved Wellbeing',
+                  description: 'Within First Month',
+                },
+              ].map((stat, index) => (
+                <div key={index} className="enhanced-card p-6 text-center">
+                  <stat.icon className="h-12 w-12 mx-auto mb-4 text-primary" />
+                  <div className="text-4xl font-bold text-primary mb-2">
+                    <AnimatedCounter end={stat.number} suffix={stat.suffix} />
+                  </div>
+                  <div className="font-semibold text-lg mb-1">{stat.label}</div>
+                  <div className="text-sm text-muted-foreground">{stat.description}</div>
                 </div>
-                <div className="font-semibold text-lg mb-1">{stat.label}</div>
-                <div className="text-sm text-muted-foreground">{stat.description}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Enhanced Features Section */}
-      <section id="learn-more" className="py-20 px-4 bg-background">
-        <div className="container mx-auto">
-          <div className="text-center space-y-4 mb-16">
-            <Badge variant="outline" className="mb-4">
-              <Award className="h-4 w-4 mr-2" />
-              Award-Winning Platform
-            </Badge>
-            <h2 className="text-3xl md:text-5xl font-bold">
-              Everything You Need for Mental Wellness
-            </h2>
+        {/* Enhanced Features Section */}
+        <section id="learn-more" className="py-20 px-4 bg-background">
+          <div className="container mx-auto">
+            <div className="text-center space-y-4 mb-16">
+              <Badge variant="outline" className="mb-4">
+                <Award className="h-4 w-4 mr-2" />
+                Award-Winning Platform
+              </Badge>
+              <h2 className="text-3xl md:text-5xl font-bold">
+                Everything You Need for Mental Wellness
+              </h2>
+            </div>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Comprehensive, evidence-based support designed specifically for students,
-              backed by mental health professionals and cutting-edge AI technology.
+              Comprehensive, evidence-based support designed specifically for students, backed by
+              mental health professionals and cutting-edge AI technology.
             </p>
           </div>
 
@@ -641,7 +642,7 @@ const GuestHomePage = () => {
               <Button
                 asChild
                 size="xl"
-                className="text-lg bg-gradient-primary hover:shadow-glow btn-enhanced "
+                className="text-lg bg-gradient-primary hover:shadow-glow btn-enhanced min-w-[280px]"
               >
                 <Link to="/login">
                   Get Started Free
@@ -732,8 +733,8 @@ const GuestHomePage = () => {
       <ScrollFadeIn yOffset={24} delay={0.1}>
         <section id="learn-more" className="py-20 px-4 bg-background">
           <div className="container mx-auto">
-            <div className="text-center space-y-4 mb-16">
-              <Badge variant="outline" className="mb-4">
+            <div className="text-center space-y-4 mb-12">
+              <Badge variant="outline" className="mb-1">
                 <Award className="h-4 w-4 mr-2" />
                 Award-Winning Platform
               </Badge>
@@ -779,7 +780,7 @@ const GuestHomePage = () => {
 
             {/* CTA Section */}
             <div className="text-center">
-              <div className="bg-gradient-primary p-8 rounded-2xl text-white mb-8 flex flex-col ">
+              <div className="bg-gradient-primary p-8 rounded-2xl text-white mb-8 flex flex-col">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white drop-shadow-sm">
                   Ready to Start Your Wellness Journey?
                 </h3>
@@ -787,7 +788,7 @@ const GuestHomePage = () => {
                   Join thousands of students who have found support, community, and professional
                   care through MindBuddy.
                 </p>
-                <Button asChild size="lg" variant="secondary" className="text-lg">
+                <Button asChild size="lg" className="text-lg bg-gradient-to-r from-blue-600 to-blue-600 hover:!bg-blue-700 min-w-[280px]">
                   <Link to="/login">
                     Begin Your Journey
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -820,7 +821,7 @@ const GuestHomePage = () => {
                       <Star key={i} className="h-6 w-6 text-yellow-400 fill-current" />
                     ))}
                   </div>
-
+                  {/* the main line that already dipicted */}
                   <blockquote className="text-xl md:text-2xl font-medium leading-relaxed">
                     "{testimonials[activeTestimonial].content}"
                   </blockquote>
@@ -868,8 +869,9 @@ const GuestHomePage = () => {
                   <button
                     key={index}
                     onClick={() => setActiveTestimonial(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 ${index === activeTestimonial ? 'bg-primary' : 'bg-primary/30'
-                      }`}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === activeTestimonial ? 'bg-primary' : 'bg-primary/30'
+                    }`}
                   />
                 ))}
               </div>
@@ -877,7 +879,6 @@ const GuestHomePage = () => {
           </div>
         </section>
       </ScrollFadeIn>
-
 
       {/* FAQ Section */}
       <ScrollFadeIn yOffset={24} delay={0.16}>
@@ -907,7 +908,7 @@ const GuestHomePage = () => {
               <p className="text-muted-foreground mb-6">
                 Still have questions? We're here to help.
               </p>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="min-w-[280px] ">
                 <Link to="/contact">
                   Contact Support
                   <MessageCircle className="ml-2 h-5 w-5" />
@@ -965,7 +966,7 @@ const GuestHomePage = () => {
                     <Button
                       asChild
                       size="xl"
-                      className="text-lg text-white align-middle px-8 py-4 rounded-full shadow-md"
+                      className="text-lg text-white align-middle px-8 py-4 rounded-full shadow-md min-w-[270px]"
                     >
                       <Link
                         to="/login"
@@ -982,7 +983,7 @@ const GuestHomePage = () => {
                       size="xl"
                       className="text-lg px-8 py-4 rounded-full
                     border-primary text-primary hover:bg-primary/10 
-                    dark:border-white/40 dark:text-white dark:hover:bg-white/10"
+                    dark:border-white/40 dark:text-white dark:hover:bg-white/10 min-w-[200px]"
                     >
                       <Link to="/about" aria-label="Learn about our mission">
                         Our Mission
@@ -1097,14 +1098,14 @@ const FeatureCard = ({ icon: Icon, title, description, badge, features }: Featur
           </div>
         )}
       </CardHeader>
-      <CardContent className="pt-0">
+      <CardContent className="pt-0 group-hover:text-black transition-colors duration-300">
         <Button
           asChild
           variant="outline"
-          className="w-full group-hover:bg-primary group-hover:text-white transition-colors duration-300"
+          className="w-full group-hover:bg-black group-hover:text-white transition-colors duration-300"
         >
           <Link to="/login">
-            Learn More
+            <span className=" hover:text-black">Learn More</span>
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
@@ -1136,9 +1137,9 @@ const StatsCard = ({ title, stats }: StatsCardProps) => {
   );
 };
 
-// new updated one 
+// new updated one
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface FAQItemProps {
   question: string;
@@ -1155,7 +1156,7 @@ const FAQItem = ({ question, answer, isOpen, onClick }: FAQItemProps) => {
     >
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-semibold">{question}</h3>
-        <span className="text-xl">{isOpen ? "−" : "+"}</span>
+        <span className="text-xl">{isOpen ? '−' : '+'}</span>
       </div>
 
       <AnimatePresence initial={false}>
@@ -1163,9 +1164,9 @@ const FAQItem = ({ question, answer, isOpen, onClick }: FAQItemProps) => {
           <motion.div
             key="content"
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
             <p className="text-muted-foreground mt-2">{answer}</p>
