@@ -488,11 +488,15 @@ const GuestHomePage = () => {
             </div>
             <div className="flex items-center space-x-4">
               <ThemeToggle />
+<<<<<<< HEAD
               <Button
                 asChild
                 variant="default"
                 className="bg-gradient-primary hover:shadow-glow min-w-[120px]"
               >
+=======
+              <Button asChild variant="default" className="bg-gradient-primary hover:shadow-glow min-w-[120px]">
+>>>>>>> 25e6821 (design changes, with some button,and flex cards color changes)
                 <Link to="/login">Get Started</Link>
               </Button>
             </div>
@@ -975,7 +979,11 @@ const GuestHomePage = () => {
               <p className="text-muted-foreground mb-6">
                 Still have questions? We're here to help.
               </p>
+<<<<<<< HEAD
               <Button asChild variant="outline" size="lg" className="min-w-[280px] ">
+=======
+              <Button asChild variant="outline" size="lg" className="min-w-[240px]">
+>>>>>>> 25e6821 (design changes, with some button,and flex cards color changes)
                 <Link to="/contact">
                   Contact Support
                   <MessageCircle className="ml-2 h-5 w-5" />
@@ -1033,7 +1041,11 @@ const GuestHomePage = () => {
                     <Button
                       asChild
                       size="xl"
+<<<<<<< HEAD
                       className="text-lg text-white align-middle px-8 py-4 rounded-full shadow-md min-w-[270px]"
+=======
+                      className="text-lg text-white align-middle px-8 py-4 rounded-full shadow-md min-w-[280px]"
+>>>>>>> 25e6821 (design changes, with some button,and flex cards color changes)
                     >
                       <Link
                         to="/login"
@@ -1169,10 +1181,17 @@ const FeatureCard = ({ icon: Icon, title, description, badge, features }: Featur
         <Button
           asChild
           variant="outline"
+<<<<<<< HEAD
           className="w-full group-hover:bg-black group-hover:text-white transition-colors duration-300"
         >
           <Link to="/login">
             <span className=" hover:text-black">Learn More</span>
+=======
+          className="w-full group-hover:bg-primary group-hover:text-white transition-colors duration-300 "
+        >
+          <Link to="/login">
+            <span className="group-hover:text-black">Learn More</span>
+>>>>>>> 25e6821 (design changes, with some button,and flex cards color changes)
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
